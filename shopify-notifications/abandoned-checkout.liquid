@@ -1,0 +1,86 @@
+{%- assign email_title = '' -%}
+{%- capture header_note %}{% endcapture -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ email_title }}</title>
+  <style>
+    body { margin: 0; padding: 0; background: #fff8f1; }
+    a { color: #1c1414; }
+    @media (max-width: 600px) { .container { width: 100% !important; } .pad { padding-left: 18px !important; padding-right: 18px !important; } }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:#fff8f1;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#fff8f1;">
+  <tr><td align="center">
+    <table role="presentation" class="container" width="560" cellpadding="0" cellspacing="0" border="0" style="width:560px; max-width:560px;">
+      <tr>
+        <td class="pad" style="padding:32px 0 24px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td valign="middle">
+              {%- if shop.email_logo_url %}
+                <a href="{{ shop.url }}"><img src="{{ shop.email_logo_url }}" alt="{{ shop.name }}" width="{{ shop.email_logo_width | default: 70 }}" style="display:block; border:0;"></a>
+              {%- else %}
+                <a href="{{ shop.url }}" style="font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:28px; letter-spacing:0; color:#1c1414; text-decoration:none;">{{ shop.name }}</a>
+              {%- endif %}
+            </td>
+            <td valign="middle" align="right" style="font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:14px; color:#6d5f5f; text-transform:uppercase;">{{ header_note }}</td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td class="pad" style="padding:8px 0 24px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;">
+          <h2 style="margin:0 0 12px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:28px; line-height:32px; font-weight:900; letter-spacing:-0.02em; color:#1c1414;">Complete your purchase</h2>
+          <p style="margin:0; font-size:16px; line-height:24px; color:#6d5f5f;">You left items in your cart. Complete your purchase before they sell out.</p>
+        </td>
+      </tr>
+      <tr>
+        <td class="pad" style="padding:0 0 32px;">
+          <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+            <td bgcolor="#c8102e" style="border-radius:14px; background:#c8102e; box-shadow:0 6px 0 #9f0c24;"><a href="{{ url }}" style="display:inline-block; padding:16px 28px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:17px; font-weight:900; color:#ffffff; text-decoration:none;">Complete your purchase</a></td>
+            <td style="padding-left:20px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:15px;"><span style="color:#6d5f5f;">or</span> <a href="{{ shop.url }}" style="color:#1c1414;">Visit our store</a></td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr><td class="pad" style="padding:24px 0 12px; border-top:1px solid #eadada; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:18px; font-weight:900; color:#1c1414;">Order summary</td></tr>
+      <tr><td class="pad" style="padding:0 0 12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+          {%- for line in line_items %}
+          <tr>
+            <td width="72" style="padding:10px 0;">{%- if line.image %}<img src="{{ line.image | img_url: 'compact_cropped' }}" alt="" width="60" height="60" style="display:block; width:60px; height:60px; border-radius:8px; border:1px solid #eadada; object-fit:cover;">{%- endif %}</td>
+            <td style="padding:10px 12px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:15px; line-height:21px; color:#1c1414;">
+              {{ line.title }} &times; {{ line.quantity }}
+              {%- if line.variant_title != blank and line.variant_title != 'Default Title' %}<br><span style="font-size:14px; color:#6d5f5f;">{{ line.variant_title }}</span>{%- endif %}
+              {%- for discount_allocation in line.discount_allocations %}<br><span style="font-size:14px; color:#6d5f5f;">{{ discount_allocation.discount_application.title | upcase }} (-{{ discount_allocation.amount | money }})</span>{%- endfor %}
+            </td>
+            <td align="right" style="padding:10px 0; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:15px; font-weight:700; color:#1c1414; white-space:nowrap;">
+              {%- if line.original_line_price != line.final_line_price %}<del style="font-weight:400; color:#6d5f5f;">{{ line.original_line_price | money }}</del><br>{%- endif %}
+              {%- if line.final_line_price == 0 %}Free{%- else %}{{ line.final_line_price | money }}{%- endif %}
+            </td>
+          </tr>
+          {%- endfor %}
+        </table>
+      </td></tr>
+      <tr>
+        <td class="pad" style="padding:32px 0 0; border-top:1px solid #eadada; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:14px; line-height:22px; color:#6d5f5f;">
+          <p style="margin:0 0 24px;">If you have any questions, reply to this email or contact us at <a href="mailto:{{ shop.email }}" style="color:#1c1414;">{{ shop.email }}</a></p>
+        </td>
+      </tr>
+      <tr>
+        <td class="pad" style="background:#1c1414; padding:28px 24px; font-family:ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size:13px; line-height:22px; color:#e9dcdc;">
+          <p style="margin:0 0 4px; font-size:18px; font-weight:900; color:#ffffff;">{{ shop.name }}</p>
+          <p style="margin:0 0 18px;">Puffy 3D art for little artists.</p>
+          <p style="margin:0 0 6px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#bfaeae;">Explore</p>
+          <p style="margin:0 0 16px;"><a href="{{ shop.url }}/" style="color:#e9dcdc; text-decoration:none;">Home</a> &nbsp;&middot;&nbsp; <a href="{{ shop.url }}/collections/all" style="color:#e9dcdc; text-decoration:none;">Catalog</a> &nbsp;&middot;&nbsp; <a href="{{ shop.url }}/pages/contact" style="color:#e9dcdc; text-decoration:none;">Contact</a></p>
+          <p style="margin:0 0 6px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#bfaeae;">Your order</p>
+          <p style="margin:0 0 16px;"><a href="{{ shop.url }}/search" style="color:#e9dcdc; text-decoration:none;">Search</a></p>
+          <p style="margin:0; font-size:12px; color:#bfaeae;">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved. &nbsp;<a href="{{ shop.url }}/policies/privacy-policy" style="color:#e9dcdc; text-decoration:none;">Privacy policy</a></p>
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

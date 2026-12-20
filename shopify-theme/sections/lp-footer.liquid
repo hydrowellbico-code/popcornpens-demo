@@ -1,0 +1,21 @@
+<footer class="lp-foot">
+  <div class="brand">{{ shop.name }}</div>
+  <div>
+    {%- for policy in shop.policies -%}<a href="{{ policy.url }}" data-pol="lpPol{{ forloop.index }}">{{ policy.title }}</a>{%- endfor -%}
+    {%- if section.settings.contact_label != blank -%}<a href="{{ section.settings.contact_link | default: '/pages/contact' }}">{{ section.settings.contact_label }}</a>{%- endif -%}
+  </div>
+  {%- for policy in shop.policies -%}
+  <dialog class="lp-pol" id="lpPol{{ forloop.index }}"><div class="lp-polh"><b>{{ policy.title }}</b><button type="button" class="lp-polx" aria-label="Close">✕</button></div><div class="lp-polb">{{ policy.body }}</div></dialog>
+  {%- endfor -%}
+  <div class="copy">© {{ 'now' | date: '%Y' }} {{ shop.name }}</div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer (landing)",
+  "settings": [
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact" },
+    { "type": "url", "id": "contact_link", "label": "Contact link" }
+  ]
+}
+{% endschema %}

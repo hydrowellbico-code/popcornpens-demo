@@ -1,0 +1,30 @@
+<section class="lp-sec lp-cmp"><div class="lp-wrap">
+  {%- if section.settings.heading != blank %}<h2>{{ section.settings.heading }}</h2>{% endif %}
+  {%- if section.settings.lead != blank %}<p class="lead">{{ section.settings.lead }}</p>{% endif %}
+  <div class="lp-table">
+    <div class="r h"><div></div><div>{{ section.settings.us_label | default: shop.name }}</div><div>{{ section.settings.them_label }}</div></div>
+    {%- for block in section.blocks %}
+    <div class="r" {{ block.shopify_attributes }}><div>{{ block.settings.feature }}</div>{% if block.settings.us %}<div class="y">✓</div>{% else %}<div class="x">✕</div>{% endif %}{% if block.settings.them %}<div class="y">✓</div>{% else %}<div class="x">✕</div>{% endif %}</div>
+    {%- endfor %}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "Comparison",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "lead", "label": "Text" },
+    { "type": "text", "id": "us_label", "label": "Our column" },
+    { "type": "text", "id": "them_label", "label": "Other column", "default": "Others" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "feature", "label": "Feature", "default": "Puffs up into real 3D art" },
+      { "type": "checkbox", "id": "us", "label": "Ours has it", "default": true },
+      { "type": "checkbox", "id": "them", "label": "Others have it", "default": false }
+    ] }
+  ],
+  "presets": [ { "name": "Comparison" } ]
+}
+{% endschema %}

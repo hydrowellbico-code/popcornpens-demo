@@ -1,0 +1,21 @@
+<div class="cartpage" style="max-width:1180px">
+  <h1>Shop</h1>
+  <div class="grid">
+    {%- for c in collections -%}
+      {%- unless c.handle == 'all' -%}
+      <a class="card" href="{{ c.url }}">
+        {%- if c.featured_image -%}
+          <img src="{{ c.featured_image | image_url: width: 600, height: 600, crop: 'center' }}" alt="{{ c.featured_image.alt | default: c.title | escape }}" loading="lazy" width="300" height="300">
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag }}
+        {%- endif %}
+        <div>{{ c.title }}</div>
+      </a>
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Collections list" }
+{% endschema %}

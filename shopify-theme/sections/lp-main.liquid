@@ -1,0 +1,184 @@
+{%- comment -%}
+  Product hero of the landing page: gallery slider + buy box (bundles of the product's variant, add-on products,
+  AJAX add to cart into the drawer) + info tabs, and the sticky bar. landing.js reads the data-* attributes.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  unless p
+    assign p = section.settings.product
+  endunless
+  unless p
+    assign p = collections.all.products.first
+  endunless
+  assign v = p.selected_or_first_available_variant
+  assign bundles = section.blocks | where: 'type', 'bundle'
+  assign first_qty = 1
+  if bundles.size > 0
+    assign first_qty = bundles.first.settings.quantity
+  endif
+  assign price = v.price | times: first_qty
+  assign cmp = v.compare_at_price | default: 0 | times: first_qty
+  assign pct = 0
+  if cmp > price
+    assign pct = cmp | minus: price | times: 100.0 | divided_by: cmp | round
+  endif
+-%}
+{%- if p -%}
+<section class="lp-main">
+  <div class="lp-gal">
+    <div class="lp-gwrap">
+      <div class="lp-slides" id="lpSlides">
+        {%- for img in p.images -%}
+          <img src="{{ img | image_url: width: 1100 }}" srcset="{{ img | image_url: width: 600 }} 600w, {{ img | image_url: width: 1100 }} 1100w" sizes="(max-width:860px) 100vw, 600px" alt="{{ img.alt | default: p.title | escape }}" width="1100" height="1100"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+        {%- endfor -%}
+      </div>
+      {%- if p.images.size > 1 %}
+      <button class="lp-arr l" type="button" data-dir="-1" aria-label="Previous">‹</button>
+      <button class="lp-arr r" type="button" data-dir="1" aria-label="Next">›</button>
+      <div class="lp-count"><span id="lpIdx">1</span> / {{ p.images.size }}</div>
+      {%- endif %}
+    </div>
+    {%- if p.images.size > 1 %}
+    <div class="lp-thumbs" id="lpThumbs">
+      {%- for img in p.images -%}<button type="button" class="{% if forloop.first %}on{% endif %}" data-i="{{ forloop.index0 }}"><img src="{{ img | image_url: width: 160 }}" alt="" loading="lazy" width="72" height="72"></button>{%- endfor -%}
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="lp-info">
+    {%- if section.settings.rating_text != blank %}
+    <div class="lp-rate"><span class="lp-stars">★★★★★</span><span>{{ section.settings.rating_text }}</span></div>
+    {%- endif %}
+    <h1>{{ p.title }}</h1>
+    <div class="lp-price">
+      <span class="now">{{ price | money }}</span>{% if cmp > price %}<s>{{ cmp | money }}</s><span class="lp-save">SAVE {{ pct }}%</span>{% endif %}</div>
+    {%- if section.settings.subtitle != blank %}
+    <p class="lp-sub">{{ section.settings.subtitle }}</p>
+    {%- endif %}
+    {%- assign bullets = section.blocks | where: 'type', 'bullet' -%}
+    {%- if bullets.size > 0 %}
+    <ul class="lp-bul">
+      {%- for block in bullets %}
+      <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif -%}
+
+    {%- if bundles.size > 0 -%}
+    {%- if section.settings.bundles_heading != blank -%}<div class="lp-bhead"><span>{{ section.settings.bundles_heading }}</span></div>{%- endif %}
+    <div class="lp-bundles">
+      {%- for block in bundles -%}
+        {%- assign qty = block.settings.quantity -%}
+        {%- assign b_price = v.price | times: qty -%}
+        {%- assign b_cmp = v.compare_at_price | default: 0 | times: qty -%}
+        {%- assign b_pct = 0 -%}
+        {%- if b_cmp > b_price -%}{%- assign b_pct = b_cmp | minus: b_price | times: 100.0 | divided_by: b_cmp | round -%}{%- endif -%}
+        <div class="lp-b{% if forloop.first %} on{% endif %}" data-id="{{ v.id }}" data-qty="{{ qty }}" data-price="{{ b_price | money }}" data-cmp="{% if b_cmp > b_price %}{{ b_cmp | money }}{% endif %}" data-pct="{{ b_pct }}" {{ block.shopify_attributes }}>
+          <div class="lp-bt">{% if block.settings.tag and block.settings.tag != blank %}<span class="lp-btag">{{ block.settings.tag }}</span>{% endif %}<span class="lp-rad"></span>
+            <div class="lp-bn"><div class="t">{{ block.settings.label }}{% if block.settings.show_save and b_cmp > b_price %}<span class="lp-bsave">SAVE {{ b_cmp | minus: b_price | money_without_trailing_zeros }}</span>{% endif %}</div>{% if b_pct > 0 %}<div class="s">You save {{ b_pct }}%</div>{% endif %}</div>
+            <div class="p">{{ b_price | money }}{% if b_cmp > b_price %}<s>{{ b_cmp | money }}</s>{% endif %}</div>
+          </div>
+          <div class="lp-bslot"></div>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- endif %}
+
+    {%- assign addons = section.blocks | where: 'type', 'addon' -%}
+    {%- capture adds -%}
+      {%- for block in addons -%}
+        {%- assign ap = block.settings.product -%}
+        {%- if ap -%}<label class="lp-add" {{ block.shopify_attributes }}><input type="checkbox" class="lp-addon" value="{{ ap.selected_or_first_available_variant.id }}"><span class="ic">{{ block.settings.icon }}</span><span class="nm">{{ block.settings.title | default: ap.title }}{% if block.settings.text and block.settings.text != blank %}<small>{{ block.settings.text }}</small>{% endif %}</span><span class="pr">{{ ap.selected_or_first_available_variant.price | money }}</span></label>{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if adds != blank %}
+    <div class="lp-adds" id="lpAdds">{{ adds }}</div>
+    {%- endif -%}
+    {%- form 'product', p, id: 'lpForm' -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      <input type="hidden" name="quantity" value="{{ first_qty }}">
+      <input type="hidden" name="return_to" value="/checkout">
+      <button type="submit" class="lp-btn" id="lpBtn"{% unless v.available %} disabled{% endunless %}>{% if v.available %}{{ section.settings.button_label }}{% else %}Sold out{% endif %}</button>
+    {%- endform -%}
+    {%- assign trust = section.blocks | where: 'type', 'trust' -%}
+    {%- if trust.size > 0 %}
+    <div class="lp-trust">
+      {%- for block in trust %}
+      <div {{ block.shopify_attributes }}><b>{{ block.settings.icon }}</b>{{ block.settings.text }}</div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if section.settings.pay_text != blank %}
+    <div class="lp-pay">{{ section.settings.pay_text }}</div>
+    {%- endif %}
+    {%- assign tabs = section.blocks | where: 'type', 'tab' -%}
+    {%- if tabs.size > 0 %}
+    <div class="lp-acc">
+      {%- for block in tabs %}
+      <details{% if block.settings.open %} open{% endif %} {{ block.shopify_attributes }}><summary>{{ block.settings.title }}</summary><div class="b">{{ block.settings.content }}</div></details>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{%- if section.settings.sticky_bar %}
+<div class="lp-sticky" id="lpSticky">
+  <div><div class="t">{{ p.title }}</div><div class="pp">{{ price | money }}{% if cmp > price %}<s>{{ cmp | money }}</s>{% endif %}</div></div>
+  <button type="button" class="lp-btn" data-lp-buy>{{ section.settings.sticky_label }}</button>
+</div>
+{%- endif %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product hero (landing)",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Used outside product pages (home page)." },
+    { "type": "text", "id": "rating_text", "label": "Text next to the stars", "default": "Loved by little artists" },
+    { "type": "inline_richtext", "id": "subtitle", "label": "Subtitle" },
+    { "type": "text", "id": "bundles_heading", "label": "Bundles heading", "default": "BUNDLE & SAVE" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "👉 Get Yours Now" },
+    { "type": "text", "id": "pay_text", "label": "Payment methods line", "default": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Sticky bar", "default": true },
+    { "type": "text", "id": "sticky_label", "label": "Sticky bar button", "default": "Get Yours Now" }
+  ],
+  "blocks": [
+    { "type": "bullet", "name": "Bullet point", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "12 bright colors in one set" } ] },
+    {
+      "type": "bundle", "name": "Bundle", "limit": 4,
+      "settings": [
+        { "type": "range", "id": "quantity", "label": "Quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "label", "label": "Label", "default": "1 Art Kit" },
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "checkbox", "id": "show_save", "label": "Show the amount saved", "default": false }
+      ]
+    },
+    {
+      "type": "addon", "name": "Add-on product", "limit": 3,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Its first variant is added to the cart when ticked." },
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "📦" },
+        { "type": "text", "id": "title", "label": "Title", "default": "+ Shipping protection" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Covers lost, stolen or damaged packages" }
+      ]
+    },
+    {
+      "type": "trust", "name": "Trust badge", "limit": 3,
+      "settings": [
+        { "type": "text", "id": "icon", "label": "Icon (emoji)", "default": "🚚" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Free Shipping" }
+      ]
+    },
+    {
+      "type": "tab", "name": "Info tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "🎨 What's Included" },
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Product hero (landing)" } ]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+<header class="lp-head"><div class="lp-wrap">
+  {%- if section.settings.contact_label != blank -%}<a class="c" href="{{ section.settings.contact_link | default: '/pages/contact' }}">{{ section.settings.contact_label }}</a>{%- else -%}<span></span>{%- endif %}
+  <a href="{{ routes.root_url }}" class="lp-logo" aria-label="{{ shop.name | escape }}">
+    {%- if section.settings.logo -%}
+      {%- assign h = section.settings.logo_height -%}
+      <img src="{{ section.settings.logo | image_url: width: 480 }}" alt="{{ shop.name | escape }}" srcset="{{ section.settings.logo | image_url: width: 352 }} 352w, {{ section.settings.logo | image_url: width: 480 }} 480w" width="480" height="{{ 480 | divided_by: section.settings.logo.aspect_ratio | round }}" loading="eager" style="max-height: {{ h }}px; width: auto;">
+    {%- else -%}
+      {{ shop.name }}
+    {%- endif -%}
+  </a>
+  <a href="{{ routes.cart_url }}" class="lp-cart" aria-label="Cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>{% if cart.item_count > 0 %}<i>{{ cart.item_count }}</i>{% endif %}</a>
+</div></header>
+
+{% schema %}
+{
+  "name": "Header (landing)",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_height", "label": "Logo height", "min": 24, "max": 120, "step": 2, "unit": "px", "default": 48 },
+    { "type": "text", "id": "contact_label", "label": "Left link label", "default": "Contact" },
+    { "type": "url", "id": "contact_link", "label": "Left link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{ canonical_url }}"><title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}{% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{% endif %}
+  <link rel="preload" href="{{ 'nunito-latin-400-800.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ 'fredoka-latin-500-700.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+  {{ 'landing.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root{
+      --red: {{ settings.color_red }};
+      --red-d: {{ settings.color_red_dark }};
+      --cream: {{ settings.color_cream }};
+      --green: {{ settings.color_green }};
+    }
+  </style>
+  {{ content_for_header }}
+</head>
+<body id="top" class="template-{{ template.name }}" style="margin:0">
+  <div class="lp">
+    {{ content_for_layout }}
+  </div>
+  {% section 'lp-cart-drawer' %}
+  <script src="{{ 'landing.js' | asset_url }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<section class="lp-sec"><div class="lp-wrap">
+  {%- if section.settings.heading != blank %}<h2>{{ section.settings.heading }}</h2>{% endif %}
+  <div class="lp-faq lp-acc">
+    {%- for block in section.blocks %}
+    <details {{ block.shopify_attributes }}><summary>{{ block.settings.question }}</summary><div class="b">{{ block.settings.answer }}</div></details>
+    {%- endfor %}
+  </div>
+</div></section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Common Questions" } ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "How long does shipping take?" },
+      { "type": "richtext", "id": "answer", "label": "Answer" }
+    ] }
+  ],
+  "presets": [ { "name": "FAQ" } ]
+}
+{% endschema %}

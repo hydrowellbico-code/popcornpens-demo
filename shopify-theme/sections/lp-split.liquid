@@ -1,0 +1,33 @@
+{%- capture img -%}
+  {%- if section.settings.image -%}
+    <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}" loading="lazy" width="900" height="900">
+  {%- elsif product and product.images.size > 0 -%}
+    {%- assign pi = section.settings.product_image | minus: 1 -%}
+    {%- assign im = product.images[pi] | default: product.images.first -%}
+    <img src="{{ im | image_url: width: 900 }}" alt="{{ section.settings.heading | escape }}" loading="lazy" width="900" height="900">
+  {%- endif -%}
+{%- endcapture -%}
+<section class="lp-sec{% if section.settings.tinted %} lp-sky{% endif %}"><div class="lp-wrap lp-split{% if section.settings.flip %} rev{% endif %}">
+  {%- unless section.settings.flip %}
+    {{ img }}
+  {%- endunless %}
+    <div><h2>{{ section.settings.heading }}</h2>{{ section.settings.text }}</div>
+  {%- if section.settings.flip %}
+    {{ img }}
+  {%- endif %}
+</div></section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "product_image", "label": "Else: product photo number", "min": 1, "max": 10, "step": 1, "default": 1 },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for kids who love to draw" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "checkbox", "id": "flip", "label": "Image on the right", "default": false },
+    { "type": "checkbox", "id": "tinted", "label": "Tinted background", "default": false }
+  ],
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

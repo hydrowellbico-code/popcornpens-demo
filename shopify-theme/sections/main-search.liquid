@@ -1,0 +1,28 @@
+<div class="cartpage" style="max-width:1180px">
+  <h1>Search</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search" style="display:flex;gap:.5rem;max-width:460px;margin-bottom:1.5rem">
+    <label class="sr" for="q">Search</label>
+    <input id="q" type="search" name="q" value="{{ search.terms | escape }}" style="flex:1;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;font:inherit">
+    <button class="cta cta--sm" type="submit">Search</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by 48 -%}
+      <div class="grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item, url: item.url %}
+          {%- else -%}
+            <a class="card" href="{{ item.url }}"><div>{{ item.title }}</div></a>
+          {%- endif -%}
+        {%- else -%}
+          <p>No results for "{{ search.terms | escape }}".</p>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

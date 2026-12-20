@@ -1,0 +1,30 @@
+<section class="details"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor | handle }}"{% endif %}>
+  <h2>{{ section.settings.heading }}</h2>
+  {%- for block in section.blocks -%}
+    <details {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+      <summary>{{ block.settings.title | escape }}</summary>
+      <div class="rte">{{ block.settings.content }}</div>
+    </details>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Accordion",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The details" },
+    { "type": "text", "id": "anchor", "label": "Anchor id" }
+  ],
+  "blocks": [
+    {
+      "type": "item", "name": "Item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "What's included" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Answer</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Accordion", "blocks": [ { "type": "item" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,29 @@
+{%- liquid
+  assign classes = 'story'
+  if section.settings.flip
+    assign classes = classes | append: ' story--flip'
+  endif
+  assign classes = classes | append: ' story--' | append: section.settings.style
+-%}
+<section class="{{ classes }}">
+  <div class="story__text">
+    <h2>{{ section.settings.heading | escape }}</h2>
+    <div class="rte">{{ section.settings.text }}</div>
+  </div>
+  <div class="story__img">{% render 'section-image', image: section.settings.image, position: section.settings.product_image, width: 1400, widths: '352, 832, 1200, 1400' %}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for kids who love to draw" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell your story.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "product_image", "label": "Product photo used when no image is set", "info": "On product pages: position of the product photo.", "min": 1, "max": 10, "step": 1, "default": 2 },
+    { "type": "select", "id": "style", "label": "Colour", "default": "accent", "options": [ { "value": "accent", "label": "Accent" }, { "value": "secondary", "label": "Secondary" } ] },
+    { "type": "checkbox", "id": "flip", "label": "Image on the left", "default": false }
+  ],
+  "presets": [ { "name": "Image with text" } ]
+}
+{% endschema %}

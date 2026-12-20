@@ -1,0 +1,29 @@
+<section class="news">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <p>{{ section.settings.text | escape }}</p>
+  {%- form 'customer', id: 'newsletter-form', class: 'contact-form' -%}
+    <input type="hidden" name="contact[tags]" value="newsletter">
+    {%- if form.posted_successfully? and section.settings.success != blank -%}
+      <p class="form-msg" role="status">{{ section.settings.success }}</p>
+    {%- else -%}
+      <div style="display:flex;gap:.5rem;max-width:460px;margin:1.4rem auto 0">
+        <label class="sr" for="news-email">Email address</label>
+        <input id="news-email" type="email" name="contact[email]" placeholder="you@example.com" autocomplete="email" required>
+        <button type="submit">Subscribe</button>
+      </div>
+      {%- if form.errors -%}<p class="form-msg" role="status">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+    {%- endif -%}
+  {%- endform -%}
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get new colors and deals first" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Occasional emails. Unsubscribe any time." },
+    { "type": "text", "id": "success", "label": "Message after signing up", "info": "Shown instead of the form once the visitor has subscribed. Empty: the form stays." }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

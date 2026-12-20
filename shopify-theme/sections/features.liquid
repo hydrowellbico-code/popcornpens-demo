@@ -1,0 +1,36 @@
+<section class="feat">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="feat__grid">
+    <ul class="feat__list">
+      {%- for block in section.blocks -%}<li {{ block.shopify_attributes }}>
+          <span class="ic">{% render 'icon', name: block.settings.icon %}</span>
+          <div><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+        </li>{%- endfor -%}
+    </ul>
+    <div class="feat__img">{% render 'section-image', image: section.settings.image, position: section.settings.product_image, width: 1200, widths: '352, 832, 1200' %}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Steps with image",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Three steps to puffy art" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "product_image", "label": "Product photo used when no image is set", "info": "On product pages: position of the product photo.", "min": 1, "max": 10, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "step", "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "palette", "options": [
+          { "value": "palette", "label": "Palette" }, { "value": "flame", "label": "Flame" }, { "value": "star", "label": "Star" },
+          { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "1. Draw" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Color in any picture with the 12 pens." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Steps with image", "blocks": [ { "type": "step" } ] } ]
+}
+{% endschema %}

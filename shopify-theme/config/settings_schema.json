@@ -1,0 +1,23 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "PopcornPens",
+    "theme_version": "1.0.0",
+    "theme_author": "Portfolio clone",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_red", "label": "Brand red", "default": "#c8102e" },
+      { "type": "color", "id": "color_red_dark", "label": "Brand red (dark)", "default": "#9d0d24" },
+      { "type": "color", "id": "color_cream", "label": "Background cream", "default": "#fff8f1" },
+      { "type": "color", "id": "color_green", "label": "Green", "default": "#136f4a" }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [ { "type": "image_picker", "id": "favicon", "label": "Favicon" } ]
+  }
+]

@@ -1,0 +1,30 @@
+<div class="lp-cd" id="lpCd" aria-hidden="true" data-min="{{ section.settings.min_total | times: 100 }}" data-empty="{{ section.settings.empty_text | escape }}">
+  <div class="lp-cd-bg" data-cdx></div>
+  <aside class="lp-cd-p" role="dialog" aria-label="Your cart">
+    <div class="lp-cd-h"><span>{{ section.settings.heading }}</span><button type="button" class="lp-cd-x" data-cdx aria-label="Close cart">✕</button></div>
+    {%- if section.settings.ship_text != blank %}<div class="lp-cd-ship">{{ section.settings.ship_text }}</div>{% endif %}
+    <div class="lp-cd-items" id="lpCdItems"></div>
+    <div class="lp-cd-f" id="lpCdF">
+      <div class="lp-cd-sub"><span>Subtotal</span><span id="lpCdSub">$0.00</span></div>
+      {%- if section.settings.note != blank %}<div class="lp-cd-note">{{ section.settings.note }}</div>{% endif %}
+      <div class="lp-cd-warn" id="lpCdWarn">{{ section.settings.min_text }}</div>
+      <a href="/checkout" class="lp-btn lp-cd-go" id="lpCdGo">{{ section.settings.checkout_label }}</a>
+      <button type="button" class="lp-cd-cont" data-cdx>Continue shopping</button>
+    </div>
+  </aside>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your cart 🛒" },
+    { "type": "text", "id": "ship_text", "label": "Shipping banner", "default": "🚚 Free shipping on your order" },
+    { "type": "text", "id": "note", "label": "Note under the subtotal", "default": "🛡️ 90-day money-back guarantee · Secure checkout" },
+    { "type": "number", "id": "min_total", "label": "Minimum order to check out ($)", "default": 30, "info": "Stops checkout with only add-ons in the cart. 0 turns it off." },
+    { "type": "text", "id": "min_text", "label": "Message under the minimum", "default": "Add a Popcorn Pens kit to check out." },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout 🔒" },
+    { "type": "text", "id": "empty_text", "label": "Empty cart text", "default": "Your cart is empty" }
+  ]
+}
+{% endschema %}

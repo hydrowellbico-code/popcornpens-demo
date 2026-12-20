@@ -1,0 +1,9 @@
+{%- comment -%} Product tile of the collection and search grids. Usage: {% render 'product-card', product: product, url: url %} {%- endcomment -%}
+<a class="card" href="{{ url | default: product.url }}">
+  {%- if product.featured_image -%}
+    <img src="{{ product.featured_image | image_url: width: 600, height: 600, crop: 'center' }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" loading="lazy" width="300" height="300">
+  {%- else -%}
+    {{ 'product-1' | placeholder_svg_tag }}
+  {%- endif -%}
+  <div>{{ product.title }}<span>{{ product.price | money }}</span></div>
+</a>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="{{ canonical_url }}"><title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>{% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}{% if settings.favicon %}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">{% endif %}{{ 'store.css' | asset_url | stylesheet_tag }}
+  <style>
+    :root{
+      --red: {{ settings.color_red }};
+      --red-d: {{ settings.color_red_dark }};
+      --cream: {{ settings.color_cream }};
+      --green: {{ settings.color_green }};
+    }
+  </style>
+  {{ content_for_header }}
+</head>
+<body id="top" class="template-{{ template.name }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {% section 'announcement' %}
+  {% section 'header' %}
+  <main id="main">
+    {{ content_for_layout }}
+  </main>
+  {% section 'footer' %}
+  <script>window.STORE_MONEY = { currency: {{ cart.currency.iso_code | json }}, locale: {{ request.locale.iso_code | json }} };</script>
+  <script src="{{ 'store.js' | asset_url }}" defer></script>
+</body>
+</html>

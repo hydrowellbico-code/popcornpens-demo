@@ -1,0 +1,13 @@
+{%- comment -%}
+  Image of a content section. The section's own image when set (responsive srcset), otherwise on product pages the
+  product photo at `position` (1 = first photo).
+  Usage: {% render 'section-image', image: section.settings.image, position: 2, width: 1400, widths: '352, 832, 1200, 1400' %}
+{%- endcomment -%}
+{%- if image -%}
+  {%- capture srcset -%}{%- assign ws = widths | split: ', ' -%}{%- for w in ws -%}{{ image | image_url: width: w }} {{ w }}w{% unless forloop.last %}, {% endunless %}{%- endfor -%}{%- endcapture -%}
+  <img src="{{ image | image_url: width: width }}" alt="{{ image.alt | escape }}" srcset="{{ srcset }}" width="{{ width }}" height="{{ width | divided_by: image.aspect_ratio | round }}" loading="lazy">
+{%- elsif product -%}
+  {%- assign index = position | minus: 1 -%}
+  {%- assign photo = product.images[index] | default: product.featured_image -%}
+  {%- if photo -%}<img src="{{ photo | image_url: width: 1400 }}" alt="{{ photo.alt | default: product.title | escape }}" loading="lazy">{%- endif -%}
+{%- endif -%}

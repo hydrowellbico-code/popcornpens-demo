@@ -1,0 +1,149 @@
+{%- comment -%}
+  Buy box (gallery + bundles). On the product template it shows the page's product; anywhere else (home page) the
+  product picked in the section settings. store.js drives the gallery thumbs, the bundle prices, add to cart and the
+  sticky bar from the data-* attributes below.
+{%- endcomment -%}
+{%- liquid
+  assign p = product
+  unless p
+    assign p = section.settings.product
+  endunless
+  unless p
+    assign p = collections.all.products.first
+  endunless
+  assign v = p.selected_or_first_available_variant
+  assign price = v.price
+  assign cmp = v.compare_at_price | default: 0
+-%}
+{%- if p -%}
+<section class="pdp" id="buy" data-product>
+  <div class="gallery">
+    {%- assign first = p.featured_media | default: p.images.first -%}
+    <div class="gallery__main">
+      {%- if first -%}<img data-main src="{{ first | image_url: width: 1200 }}" alt="{{ first.alt | default: p.title | escape }}" width="1200" height="{{ 1200 | divided_by: first.aspect_ratio | round }}">{%- endif -%}
+    </div>
+    {%- if p.images.size > 1 -%}
+    <div class="gallery__thumbs" role="list">
+      {%- for img in p.images -%}
+        <button type="button" class="thumb" role="listitem" data-thumb="{{ img | image_url: width: 1200 }}" data-alt="{{ img.alt | default: p.title | escape }}" aria-label="Show photo {{ forloop.index }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+          <img src="{{ img | image_url: width: 200, height: 200, crop: 'center' }}" alt="" loading="lazy" width="100" height="100">
+        </button>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+  </div>
+
+  <div class="buy">
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.badge != blank -%}<p class="badge">{{ section.settings.badge }}</p>{%- endif -%}
+    <h1>{{ p.title }}</h1>
+    {%- if section.settings.tagline != blank -%}<p class="tagline">{{ section.settings.tagline }}</p>{%- endif -%}
+    <div class="price">
+      <span class="price__now" data-price-now>{{ price | money }}</span>
+      <s class="price__was" data-price-was>{% if cmp > price %}{{ cmp | money }}{% endif %}</s>
+      <span class="price__save" data-price-save>{% if cmp > price %}Save {{ cmp | minus: price | times: 100.0 | divided_by: cmp | round }}%{% endif %}</span>
+    </div>
+
+    {%- assign chips = section.blocks | where: 'type', 'chip' -%}
+    {%- if chips.size > 0 -%}
+    <ul class="chips">
+      {%- for block in chips -%}<li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}
+{{ block.settings.text }}</li>{%- endfor -%}
+    </ul>
+    {%- endif -%}
+
+    {%- form 'product', p, class: 'buyform', data-buy-form: 'true', data-after: section.settings.after_add -%}
+      <input type="hidden" name="id" value="{{ v.id }}">
+      {%- assign bundles = section.blocks | where: 'type', 'bundle' -%}
+      {%- if bundles.size > 0 -%}
+        <fieldset class="bundles">
+          <legend>{{ section.settings.bundles_heading }}</legend>
+          {%- for block in bundles -%}
+            {%- assign qty = block.settings.quantity -%}
+            {%- assign b_price = price | times: qty -%}
+            {%- assign b_cmp = cmp | times: qty -%}
+            <label class="bundle" {{ block.shopify_attributes }}>
+              {%- if block.settings.tag and block.settings.tag != blank -%}<span class="bundle__tag">{{ block.settings.tag }}</span>{%- endif -%}
+              <input type="radio" name="bundle" value="{{ qty }}" data-bundle data-variant="{{ v.id }}" data-qty="{{ qty }}" data-code="{{ block.settings.discount_code | escape }}" data-price="{{ b_price }}" data-compare="{{ b_cmp }}" data-label="{{ block.settings.label | escape }}"{% if block.settings.image %} data-image="{{ block.settings.image | image_url: width: 1200 }}"{% endif %}{% if forloop.first %} checked{% endif %}>
+              <span><span class="bundle__label">{{ block.settings.label }}</span>{% if block.settings.note and block.settings.note != blank %}<span class="bundle__note">{{ block.settings.note }}</span>{% endif %}</span>
+              <span class="bundle__price">{{ b_price | money }}
+{% if b_cmp > b_price %}<s>{{ b_cmp | money }}</s><span class="bundle__save">Save {{ b_cmp | minus: b_price | money }}</span>{% endif %}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+      {%- endif -%}
+      <button class="cta" type="submit" data-add {% unless v.available %}disabled{% endunless %}><span data-add-label>{% if v.available %}Add to cart{% else %}Sold out{% endif %}</span> · <span data-add-total>{{ price | money }}</span></button>
+      <p class="form-msg" data-form-msg role="status"></p>
+    {%- endform -%}
+
+    {%- assign trust = section.blocks | where: 'type', 'trust' -%}
+    {%- if trust.size > 0 -%}
+    <ul class="trust">
+      {%- for block in trust %}
+      <li {{ block.shopify_attributes }}>{% render 'icon', name: block.settings.icon %}
+{{ block.settings.text }}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif -%}
+    {%- if section.settings.notes != blank -%}<div class="notes rte">{{ section.settings.notes }}</div>{%- endif -%}
+  </div>
+</section>
+
+{%- if section.settings.sticky_bar %}
+<div class="sticky" data-sticky hidden>
+  <div><strong data-sticky-title>{{ p.title }}</strong><span data-sticky-price>{{ price | money }}</span></div>
+  <button type="button" class="cta cta--sm" data-sticky-btn>Add to cart</button>
+</div>
+{%- endif %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product buy box",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Used outside product pages (home page)." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Christmas gift for little artists" },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Christmas sale on now" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Draw it. Heat it. Watch it puff into 3D art." },
+    { "type": "text", "id": "bundles_heading", "label": "Bundles heading", "default": "Choose your bundle" },
+    {
+      "type": "select", "id": "after_add", "label": "After add to cart, go to", "default": "cart",
+      "options": [ { "value": "cart", "label": "Cart" }, { "value": "checkout", "label": "Checkout" } ]
+    },
+    { "type": "richtext", "id": "notes", "label": "Notes", "default": "<p>Hair dryer and paper are not included. Delivery dates are estimates, so order early for Christmas.</p>" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Sticky add to cart bar", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "chip", "name": "Feature chip",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "palette", "options": [
+          { "value": "palette", "label": "Palette" }, { "value": "flame", "label": "Flame" }, { "value": "star", "label": "Star" },
+          { "value": "gift", "label": "Gift" }, { "value": "truck", "label": "Truck" }, { "value": "lock", "label": "Lock" }, { "value": "card", "label": "Card" } ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "12 bright colors" }
+      ]
+    },
+    {
+      "type": "bundle", "name": "Bundle", "limit": 4,
+      "settings": [
+        { "type": "range", "id": "quantity", "label": "Quantity", "min": 1, "max": 10, "step": 1, "default": 1 },
+        { "type": "text", "id": "label", "label": "Label", "default": "1 Pack" },
+        { "type": "text", "id": "note", "label": "Note", "default": "12 puff pens" },
+        { "type": "text", "id": "tag", "label": "Tag" },
+        { "type": "text", "id": "discount_code", "label": "Discount code", "info": "Applied at checkout when this bundle is chosen." },
+        { "type": "image_picker", "id": "image", "label": "Image shown when selected" }
+      ]
+    },
+    {
+      "type": "trust", "name": "Trust item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+          { "value": "truck", "label": "Truck" }, { "value": "lock", "label": "Lock" }, { "value": "card", "label": "Card" },
+          { "value": "gift", "label": "Gift" }, { "value": "star", "label": "Star" } ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Tracked shipping" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Product buy box" } ]
+}
+{% endschema %}

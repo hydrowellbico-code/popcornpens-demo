@@ -1,0 +1,70 @@
+{
+  "products": [
+    {
+      "id": 9000000000001,
+      "title": "Shipping Protection",
+      "handle": "shipping-protection",
+      "body_html": "",
+      "vendor": "PopcornPens USA",
+      "product_type": "Add-on",
+      "tags": [],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 9000000000101,
+          "title": "Default Title",
+          "price": "4.99",
+          "compare_at_price": null,
+          "available": true,
+          "sku": null,
+          "requires_shipping": false,
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "featured_image": null
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 9000000000002,
+      "title": "Priority Shipping",
+      "handle": "priority-shipping",
+      "body_html": "",
+      "vendor": "PopcornPens USA",
+      "product_type": "Add-on",
+      "tags": [],
+      "options": [
+        {
+          "name": "Title",
+          "values": [
+            "Default Title"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 9000000000102,
+          "title": "Default Title",
+          "price": "4.99",
+          "compare_at_price": null,
+          "available": true,
+          "sku": null,
+          "requires_shipping": false,
+          "option1": "Default Title",
+          "option2": null,
+          "option3": null,
+          "featured_image": null
+        }
+      ],
+      "images": []
+    }
+  ]
+}

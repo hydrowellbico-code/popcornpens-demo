@@ -1,0 +1,14 @@
+{%- comment -%} Line icons of the theme (24x24, 1.7 stroke). Usage: {% render 'icon', name: 'palette' %} {%- endcomment -%}
+{%- capture attrs -%}viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"{%- endcapture -%}
+{%- case name -%}
+  {%- when 'palette' -%}<svg {{ attrs }}><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5S14 15 15 15h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11h.01M9.5 7.5h.01M14 6.5h.01M17 9.5h.01"/></svg>
+  {%- when 'flame' -%}<svg {{ attrs }}><path d="M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c2 2 3 4 3 6a5 5 0 0 1-10 0c0-5 5-7 5-13z"/></svg>
+  {%- when 'star' -%}<svg {{ attrs }}><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>
+  {%- when 'gift' -%}<svg {{ attrs }}><path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-1.5-3-5-3-5-1s3 1 5 1zm0 0c1.5-3 5-3 5-1s-3 1-5 1z"/></svg>
+  {%- when 'truck' -%}<svg {{ attrs }}><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8zM6 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg>
+  {%- when 'lock' -%}<svg {{ attrs }}><path d="M6 11V8a6 6 0 0 1 12 0v3M5 11h14v10H5z"/></svg>
+  {%- when 'card' -%}<svg {{ attrs }}><path d="M3 6h18v12H3zM3 10h18"/></svg>
+  {%- when 'check' -%}<svg {{ attrs }}><path d="M4 12.5l5 5L20 6.5"/></svg>
+  {%- when 'cross' -%}<svg {{ attrs }}><path d="M6 6l12 12M18 6L6 18"/></svg>
+  {%- when 'bag' -%}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+{%- endcase %}

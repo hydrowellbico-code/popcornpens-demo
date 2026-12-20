@@ -1,0 +1,399 @@
+{
+  "layout": "landing",
+  "sections": {
+    "bar": {
+      "type": "lp-bar",
+      "settings": {},
+      "blocks": {
+        "b_1": {
+          "type": "message",
+          "settings": {
+            "text": "🎄 CHRISTMAS SALE: 33% OFF"
+          }
+        },
+        "b_2": {
+          "type": "message",
+          "settings": {
+            "text": "🚚 FREE SHIPPING ON EVERY ORDER"
+          }
+        },
+        "b_3": {
+          "type": "message",
+          "settings": {
+            "text": "🛡️ 90-DAY MONEY-BACK GUARANTEE"
+          }
+        },
+        "b_4": {
+          "type": "message",
+          "settings": {
+            "text": "🎨 SCREEN-FREE FUN FOR KIDS"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ]
+    },
+    "header": {
+      "type": "lp-header",
+      "settings": {
+        "logo": "shopify://shop_images/Popcorn_Pens_Santa_Logo_1.png",
+        "logo_height": 48,
+        "contact_label": "Contact",
+        "contact_link": "/pages/contact"
+      }
+    },
+    "main": {
+      "type": "lp-main",
+      "settings": {
+        "rating_text": "Loved by little artists",
+        "subtitle": "Kids draw anything they imagine, then one pass with a regular hair dryer turns their flat drawing into soft, raised <b>3D art they can touch</b>.",
+        "bundles_heading": "BUNDLE & SAVE",
+        "button_label": "👉 Get Yours Now",
+        "pay_text": "Visa · Mastercard · Amex · Apple Pay · Google Pay · Shop Pay",
+        "sticky_bar": true,
+        "sticky_label": "Get Yours Now"
+      },
+      "blocks": {
+        "b_1": {
+          "type": "bullet",
+          "settings": {
+            "text": "12 bright colors in one set"
+          }
+        },
+        "b_2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Just add heat: any home hair dryer works"
+          }
+        },
+        "b_3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Non-toxic, washable ink"
+          }
+        },
+        "b_4": {
+          "type": "bullet",
+          "settings": {
+            "text": "A screen-free gift they'll actually play with"
+          }
+        },
+        "b_5": {
+          "type": "bundle",
+          "settings": {
+            "quantity": 1,
+            "label": "1 Art Kit",
+            "show_save": false
+          }
+        },
+        "b_6": {
+          "type": "bundle",
+          "settings": {
+            "quantity": 2,
+            "label": "2 Art Kits",
+            "tag": "🔥 MOST POPULAR",
+            "show_save": true
+          }
+        },
+        "b_7": {
+          "type": "bundle",
+          "settings": {
+            "quantity": 3,
+            "label": "3 Art Kits",
+            "show_save": false
+          }
+        },
+        "b_8": {
+          "type": "addon",
+          "settings": {
+            "product": "shipping-protection",
+            "icon": "📦",
+            "title": "+ Shipping protection",
+            "text": "Covers lost, stolen or damaged packages"
+          }
+        },
+        "b_9": {
+          "type": "addon",
+          "settings": {
+            "product": "priority-shipping",
+            "icon": "🚚",
+            "title": "+ Priority shipping",
+            "text": "Your order is packed and shipped first"
+          }
+        },
+        "b_10": {
+          "type": "trust",
+          "settings": {
+            "icon": "🚚",
+            "text": "Free Shipping"
+          }
+        },
+        "b_11": {
+          "type": "trust",
+          "settings": {
+            "icon": "🛡️",
+            "text": "90-Day Guarantee"
+          }
+        },
+        "b_12": {
+          "type": "trust",
+          "settings": {
+            "icon": "🔒",
+            "text": "Secure Checkout"
+          }
+        },
+        "b_13": {
+          "type": "tab",
+          "settings": {
+            "title": "🎨 What's Included",
+            "open": true,
+            "content": "<p>12 Popcorn Pens in 12 bright colors: red, orange, yellow, light green, green, light blue, blue, purple, pink, brown, black and white. Hair dryer and paper not included.</p>"
+          }
+        },
+        "b_14": {
+          "type": "tab",
+          "settings": {
+            "title": "✨ How It Works",
+            "open": false,
+            "content": "<ol><li><b>Draw</b> on paper or card, squeezing gently for ink flow.</li><li>Wait a few minutes, then <b>heat</b> with any home hair dryer.</li><li><b>Puff!</b> The ink rises into a bumpy popcorn texture in about a minute.</li></ol>"
+          }
+        },
+        "b_15": {
+          "type": "tab",
+          "settings": {
+            "title": "🧼 Safe and Washable",
+            "open": false,
+            "content": "<p>Non-toxic, washable ink that comes off little hands with soap and water. Ages 3+ with adult supervision for the heating step.</p>"
+          }
+        },
+        "b_16": {
+          "type": "tab",
+          "settings": {
+            "title": "📦 Shipping and Delivery",
+            "open": false,
+            "content": "<p>Free shipping on every order. Orders are processed in 1-5 business days and delivered in about 8-14 business days. You'll get a tracking number by email.</p>"
+          }
+        },
+        "b_17": {
+          "type": "tab",
+          "settings": {
+            "title": "🛡️ 90-Day Guarantee",
+            "open": false,
+            "content": "<p>If your little artist doesn't love it, contact us within 90 days and we'll make it right with a refund.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6",
+        "b_7",
+        "b_8",
+        "b_9",
+        "b_10",
+        "b_11",
+        "b_12",
+        "b_13",
+        "b_14",
+        "b_15",
+        "b_16",
+        "b_17"
+      ]
+    },
+    "steps": {
+      "type": "lp-steps",
+      "settings": {
+        "heading": "Draw. Heat. PUFF!",
+        "lead": "Three simple steps and their drawing comes to life.",
+        "tinted": true
+      },
+      "blocks": {
+        "b_1": {
+          "type": "step",
+          "settings": {
+            "title": "Draw",
+            "text": "Draw anything on paper: rainbows, hearts, names, dinosaurs."
+          }
+        },
+        "b_2": {
+          "type": "step",
+          "settings": {
+            "title": "Heat",
+            "text": "Wave a regular hair dryer over the drawing for about a minute."
+          }
+        },
+        "b_3": {
+          "type": "step",
+          "settings": {
+            "title": "Puff!",
+            "text": "Watch the ink rise into soft, bumpy 3D art they can touch."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ]
+    },
+    "split": {
+      "type": "lp-split",
+      "settings": {
+        "image": "shopify://shop_images/Bright-lifestyle-photo-three-kids-ages_2.png",
+        "heading": "Made for kids who love to draw",
+        "flip": false,
+        "tinted": false,
+        "text": "<p>Regular coloring gets boring fast. Popcorn Pens give every drawing a \"wow\" moment: the colors swell up into a soft, squishy popcorn texture kids can't stop touching. It turns a rainy afternoon into their favorite activity.</p>"
+      }
+    },
+    "split2": {
+      "type": "lp-split",
+      "settings": {
+        "image": "shopify://shop_images/Bright-lifestyle-photo-a-smiling-mom-in_2.png",
+        "heading": "A screen-free gift they'll love",
+        "flip": true,
+        "tinted": true,
+        "text": "<p>Looking for something besides another tablet game? Popcorn Pens keep kids creating for hours, fit perfectly in a stocking, and work for birthdays, holidays and rainy days at home. Perfect for siblings, cousins and classmates too.</p>"
+      }
+    },
+    "compare": {
+      "type": "lp-compare",
+      "settings": {
+        "heading": "Popcorn Pens vs. Regular Markers",
+        "lead": "Regular markers stay flat. Popcorn Pens drawings puff up into raised 3D art.",
+        "us_label": "Popcorn Pens",
+        "them_label": "Others"
+      },
+      "blocks": {
+        "b_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Puffs up into real 3D art",
+            "us": true,
+            "them": false
+          }
+        },
+        "b_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Soft raised texture you can feel",
+            "us": true,
+            "them": false
+          }
+        },
+        "b_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Just add heat",
+            "us": true,
+            "them": false
+          }
+        },
+        "b_4": {
+          "type": "row",
+          "settings": {
+            "feature": "12 bright colors",
+            "us": true,
+            "them": true
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ]
+    },
+    "guarantee": {
+      "type": "lp-marquee",
+      "settings": {
+        "text": "🛡️ 90-Day Money-Back Guarantee"
+      }
+    },
+    "faq": {
+      "type": "lp-faq",
+      "settings": {
+        "heading": "Common Questions"
+      },
+      "blocks": {
+        "b_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do Popcorn Pens work?",
+            "answer": "<p>Kids draw on paper like with any marker. Then you wave a hair dryer over the drawing and the special ink puffs up into a raised 3D texture.</p>"
+          }
+        },
+        "b_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is a hair dryer included?",
+            "answer": "<p>No, any regular home hair dryer works. Hold it close at an angle and keep it moving over the whole drawing.</p>"
+          }
+        },
+        "b_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe and washable?",
+            "answer": "<p>Yes, the ink is non-toxic and washes off hands with soap and water. An adult should handle the hair dryer for younger kids.</p>"
+          }
+        },
+        "b_4": {
+          "type": "question",
+          "settings": {
+            "question": "What surfaces does it work on?",
+            "answer": "<p>It works best on paper and card: drawing paper, coloring pages, greeting cards and journals.</p>"
+          }
+        },
+        "b_5": {
+          "type": "question",
+          "settings": {
+            "question": "How long does shipping take?",
+            "answer": "<p>Shipping is free. Orders are processed in 1-5 business days and delivered in about 8-14 business days, with tracking.</p>"
+          }
+        },
+        "b_6": {
+          "type": "question",
+          "settings": {
+            "question": "Does it make a good gift?",
+            "answer": "<p>It's one of our favorite gifts for kids ages 3+: screen-free, creative, and fun for siblings to share.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6"
+      ]
+    },
+    "footer": {
+      "type": "lp-footer",
+      "settings": {
+        "contact_label": "Contact",
+        "contact_link": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "bar",
+    "header",
+    "main",
+    "steps",
+    "split",
+    "split2",
+    "compare",
+    "guarantee",
+    "faq",
+    "footer"
+  ]
+}

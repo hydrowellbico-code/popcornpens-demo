@@ -1,0 +1,29 @@
+<div class="cartpage">
+  <h1>Your cart</h1>
+  {%- if cart.item_count > 0 -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- for item in cart.items -%}<div class="line">
+          {%- if item.image -%}<img src="{{ item.image | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ item.image.alt | default: item.product.title | escape }}" width="72" height="72">{%- endif -%}
+          <div>
+            <strong><a href="{{ item.url }}">{{ item.product.title }}</a></strong>
+            {%- unless item.product.has_only_default_variant %}<small>{{ item.variant.title }}</small>{% endunless -%}
+            <small><a href="{{ item.url_to_remove }}">Remove</a></small>
+          </div>
+          <label><span class="sr">Quantity for {{ item.product.title | escape }}</span><input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric"></label>
+          <strong>{{ item.final_line_price | money }}</strong>
+        </div>{%- endfor -%}
+      <div class="cartpage__foot"><div class="drawer__total" style="gap:2rem"><span>Subtotal</span><strong>{{ cart.total_price | money }}</strong></div>
+        <small>Taxes and shipping are calculated at checkout.</small>
+        <button class="linkbtn" type="submit" name="update">Update quantities</button>
+        <button class="cta" type="submit" name="checkout">Checkout</button>
+      </div>
+    </form>
+  {%- else -%}
+    <p>Your cart is empty.</p>
+    <p style="margin-top:1rem"><a class="cta" style="max-width:260px" href="{{ routes.root_url }}">Back to the shop</a></p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

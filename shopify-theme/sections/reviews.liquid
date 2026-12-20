@@ -1,0 +1,12 @@
+{%- comment -%} Reviews slot: holds a reviews app block (empty on the live store). {%- endcomment -%}
+{%- for block in section.blocks -%}
+  {%- render block -%}
+{%- endfor %}
+
+{% schema %}
+{
+  "name": "Reviews",
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "Reviews" } ]
+}
+{% endschema %}

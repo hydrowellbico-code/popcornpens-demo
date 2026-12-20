@@ -1,0 +1,348 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "eyebrow": "Christmas gift for little artists",
+        "badge": "Christmas sale on now",
+        "tagline": "Draw it. Heat it. Watch it puff into 3D art.",
+        "bundles_heading": "Choose your bundle",
+        "after_add": "cart",
+        "notes": "<p>Hair dryer and paper are not included. Delivery dates are estimates, so order early for Christmas.</p>",
+        "sticky_bar": true
+      },
+      "blocks": {
+        "b_1": {
+          "type": "chip",
+          "settings": {
+            "icon": "palette",
+            "text": "12 bright colors"
+          }
+        },
+        "b_2": {
+          "type": "chip",
+          "settings": {
+            "icon": "flame",
+            "text": "Just add heat"
+          }
+        },
+        "b_3": {
+          "type": "chip",
+          "settings": {
+            "icon": "star",
+            "text": "Real 3D puff effect"
+          }
+        },
+        "b_4": {
+          "type": "chip",
+          "settings": {
+            "icon": "gift",
+            "text": "Gift-ready box"
+          }
+        },
+        "b_5": {
+          "type": "bundle",
+          "settings": {
+            "quantity": 1,
+            "label": "1 Pack",
+            "note": "12 puff pens"
+          }
+        },
+        "b_6": {
+          "type": "bundle",
+          "settings": {
+            "quantity": 2,
+            "label": "2 Packs",
+            "note": "One to gift, one to keep",
+            "tag": "Most popular"
+          }
+        },
+        "b_7": {
+          "type": "bundle",
+          "settings": {
+            "quantity": 3,
+            "label": "3 Packs",
+            "note": "Stocking fillers sorted",
+            "tag": "Best value"
+          }
+        },
+        "b_8": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Tracked shipping"
+          }
+        },
+        "b_9": {
+          "type": "trust",
+          "settings": {
+            "icon": "lock",
+            "text": "Secure checkout"
+          }
+        },
+        "b_10": {
+          "type": "trust",
+          "settings": {
+            "icon": "card",
+            "text": "Major cards accepted"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6",
+        "b_7",
+        "b_8",
+        "b_9",
+        "b_10"
+      ]
+    },
+    "details": {
+      "type": "details",
+      "settings": {
+        "heading": "The details"
+      },
+      "blocks": {
+        "b_1": {
+          "type": "item",
+          "settings": {
+            "title": "What's included",
+            "open": true,
+            "content": "<p>12 puff pens in 12 colors: red, orange, yellow, light green, green, light blue, blue, purple, pink, brown, black and white. Paper and hair dryer are not included.</p>"
+          }
+        },
+        "b_2": {
+          "type": "item",
+          "settings": {
+            "title": "How it works",
+            "open": false,
+            "content": "<p>Draw and color as usual. While the ink is still wet and glossy, a grown-up passes a regular hair dryer over the picture. In seconds the ink rises into soft, bumpy 3D art.</p>"
+          }
+        },
+        "b_3": {
+          "type": "item",
+          "settings": {
+            "title": "Tips for the best puff",
+            "open": false,
+            "content": "<p>Lay the color on thick, keep the hair dryer moving a few inches above the paper, and let the art cool for a moment before little fingers squish it.</p>"
+          }
+        },
+        "b_4": {
+          "type": "item",
+          "settings": {
+            "title": "Shipping and delivery",
+            "open": false,
+            "content": "<p>You get a tracking link by email as soon as your order ships. Delivery dates are estimates, so order early for Christmas.</p>"
+          }
+        },
+        "b_5": {
+          "type": "item",
+          "settings": {
+            "title": "Our promise",
+            "open": false,
+            "content": "<p>If your order arrives damaged, faulty or incorrect, email us and we will put it right. See the refund policy for full details.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5"
+      ]
+    },
+    "story": {
+      "type": "story",
+      "settings": {
+        "heading": "Made for kids who love to draw",
+        "text": "<p>Every picture gets a second act. They draw it, you warm it, and the colors rise off the page into soft, squishy 3D art they cannot stop touching.</p>",
+        "style": "accent",
+        "flip": false,
+        "product_image": 2
+      }
+    },
+    "features": {
+      "type": "features",
+      "settings": {
+        "heading": "Three steps to puffy art",
+        "product_image": 4
+      },
+      "blocks": {
+        "b_1": {
+          "type": "step",
+          "settings": {
+            "icon": "palette",
+            "title": "1. Draw",
+            "text": "Color in any picture with the 12 pens. Thick, juicy lines puff the most."
+          }
+        },
+        "b_2": {
+          "type": "step",
+          "settings": {
+            "icon": "flame",
+            "title": "2. Heat",
+            "text": "A grown-up waves a hair dryer over the wet ink for a few seconds."
+          }
+        },
+        "b_3": {
+          "type": "step",
+          "settings": {
+            "icon": "star",
+            "title": "3. Puff",
+            "text": "The colors rise into soft 3D art you can see, touch and hang on the tree."
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ]
+    },
+    "story2": {
+      "type": "story",
+      "settings": {
+        "heading": "A screen-free gift they'll love",
+        "text": "<p>No batteries, no apps, no noise. Just pens, paper and the little gasp when the picture puffs up for the first time.</p>",
+        "style": "secondary",
+        "flip": true,
+        "product_image": 3
+      }
+    },
+    "compare": {
+      "type": "compare",
+      "settings": {
+        "heading": "Not your ordinary markers",
+        "them_label": "Regular markers"
+      },
+      "blocks": {
+        "b_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Puffs into 3D art",
+            "us": true,
+            "them": false
+          }
+        },
+        "b_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Soft raised texture kids can feel",
+            "us": true,
+            "them": false
+          }
+        },
+        "b_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Just add heat from a hair dryer",
+            "us": true,
+            "them": false
+          }
+        },
+        "b_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Bright color on paper",
+            "us": true,
+            "them": true
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ]
+    },
+    "deal": {
+      "type": "deal",
+      "settings": {
+        "kicker": "Christmas deal",
+        "heading": "Bundle up and save for the whole crew",
+        "text": "Grab a pack for every stocking. Choose one, two or three packs and tick Christmas off the list.",
+        "button_label": "Shop the Christmas sale",
+        "button_link": "#buy"
+      }
+    },
+    "reviews": {
+      "type": "reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Questions, answered"
+      },
+      "blocks": {
+        "b_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do the pens work?",
+            "answer": "<p>Draw with the pens, then warm the wet ink with a regular hair dryer. The heat makes the ink puff up into raised 3D art within seconds.</p>"
+          }
+        },
+        "b_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is a hair dryer included?",
+            "answer": "<p>No. Any regular household hair dryer works. The heat step is a job for a grown-up.</p>"
+          }
+        },
+        "b_3": {
+          "type": "question",
+          "settings": {
+            "question": "What comes in the box?",
+            "answer": "<p>12 puff pens in 12 different colors. Paper is not included, so grab any plain paper or card.</p>"
+          }
+        },
+        "b_4": {
+          "type": "question",
+          "settings": {
+            "question": "Is it a good Christmas gift?",
+            "answer": "<p>Yes. It comes in a gift-ready box, it is screen-free, and the first puff gets a reaction every time. Bundles of two and three make easy stocking fillers.</p>"
+          }
+        },
+        "b_5": {
+          "type": "question",
+          "settings": {
+            "question": "When will my order arrive?",
+            "answer": "<p>You get tracking by email once it ships. Delivery dates are estimates, so order early if it is for Christmas.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5"
+      ]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get new colors and deals first",
+        "text": "Occasional emails. Unsubscribe any time."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "details",
+    "story",
+    "features",
+    "story2",
+    "compare",
+    "deal",
+    "reviews",
+    "faq",
+    "newsletter"
+  ]
+}

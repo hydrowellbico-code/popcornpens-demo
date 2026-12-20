@@ -1,0 +1,35 @@
+<div class="bar">
+  {%- if section.settings.countdown_end != blank -%}
+  <div class="bar__sale" data-countdown="{{ section.settings.countdown_end | escape }}" hidden>
+    <span>{{ section.settings.countdown_label }}</span>
+    <span class="clock" data-clock></span>
+  </div>
+  {%- endif -%}
+  {%- if section.blocks.size > 0 -%}
+  <div class="ticker" aria-hidden="true"><div class="ticker__track">
+    {%- comment -%} the track is printed 4 times so the ticker loops seamlessly {%- endcomment -%}
+    {%- for i in (1..4) -%}{%- for block in section.blocks -%}<span {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{%- endfor -%}{%- endfor -%}
+  </div></div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    { "type": "text", "id": "countdown_label", "label": "Countdown label", "default": "Christmas sale ends in" },
+    { "type": "text", "id": "countdown_end", "label": "Countdown end", "info": "ISO date with time zone, e.g. 2026-12-15T23:59:59-05:00. The countdown hides itself once the date has passed.", "default": "2026-12-15T23:59:59-05:00" }
+  ],
+  "blocks": [
+    { "type": "message", "name": "Ticker message", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Christmas sale on now" } ] }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "message", "settings": { "text": "Christmas sale on now" } },
+      { "type": "message", "settings": { "text": "The gift that puffs" } },
+      { "type": "message", "settings": { "text": "Tracked delivery" } },
+      { "type": "message", "settings": { "text": "Secure checkout" } }
+    ]
+  }
+}
+{% endschema %}

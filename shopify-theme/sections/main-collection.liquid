@@ -1,0 +1,17 @@
+<div class="cartpage" style="max-width:1180px">
+  <h1>{{ collection.title }}</h1>
+  {%- paginate collection.products by 48 -%}
+    <div class="grid">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <p>No products yet.</p>
+      {%- endfor -%}
+    </div>
+    {%- if paginate.pages > 1 %}{{ paginate | default_pagination }}{% endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{ "name": "Collection" }
+{% endschema %}

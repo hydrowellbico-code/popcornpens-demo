@@ -1,0 +1,37 @@
+<section class="cmp">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  <div class="cmp__table" role="table" aria-label="{{ section.settings.heading | escape }}">
+    <div class="cmp__row cmp__row--head" role="row">
+      <span role="columnheader"></span>
+      <span role="columnheader" class="cmp__us">{{ section.settings.us_label | default: shop.name }}</span>
+      <span role="columnheader">{{ section.settings.them_label }}</span>
+    </div>
+    {%- for block in section.blocks -%}<div class="cmp__row" role="row" {{ block.shopify_attributes }}>
+        <span role="rowheader">{{ block.settings.feature | escape }}</span>
+        <span role="cell" class="cmp__us {% if block.settings.us %}cmp__yes{% else %}cmp__no{% endif %}">{% if block.settings.us %}{% render 'icon', name: 'check' %}<span class="sr">Yes</span>{% else %}{% render 'icon', name: 'cross' %}<span class="sr">No</span>{% endif %}</span>
+        <span role="cell" class="cmp__no">{% if block.settings.them %}{% render 'icon', name: 'check' %}<span class="sr">Yes</span>{% else %}{% render 'icon', name: 'cross' %}<span class="sr">No</span>{% endif %}</span>
+      </div>{%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Not your ordinary markers" },
+    { "type": "text", "id": "us_label", "label": "Our column", "info": "Defaults to the store name." },
+    { "type": "text", "id": "them_label", "label": "Other column", "default": "Regular markers" }
+  ],
+  "blocks": [
+    {
+      "type": "row", "name": "Row",
+      "settings": [
+        { "type": "text", "id": "feature", "label": "Feature", "default": "Puffs into 3D art" },
+        { "type": "checkbox", "id": "us", "label": "We have it", "default": true },
+        { "type": "checkbox", "id": "them", "label": "They have it", "default": false }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Comparison table", "blocks": [ { "type": "row" } ] } ]
+}
+{% endschema %}

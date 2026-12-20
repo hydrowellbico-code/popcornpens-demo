@@ -1,0 +1,103 @@
+{
+  "current": {
+    "color_red": "#c8102e",
+    "color_red_dark": "#9d0d24",
+    "color_cream": "#fff8f1",
+    "color_green": "#136f4a",
+    "sections": {
+      "announcement": {
+        "type": "announcement",
+        "settings": {
+          "countdown_label": "Christmas sale ends in",
+          "countdown_end": "2026-12-15T23:59:59-05:00"
+        },
+        "blocks": {
+          "b_1": {
+            "type": "message",
+            "settings": {
+              "text": "Christmas sale on now"
+            }
+          },
+          "b_2": {
+            "type": "message",
+            "settings": {
+              "text": "The gift that puffs"
+            }
+          },
+          "b_3": {
+            "type": "message",
+            "settings": {
+              "text": "Tracked delivery"
+            }
+          },
+          "b_4": {
+            "type": "message",
+            "settings": {
+              "text": "Secure checkout"
+            }
+          }
+        },
+        "block_order": [
+          "b_1",
+          "b_2",
+          "b_3",
+          "b_4"
+        ]
+      },
+      "header": {
+        "type": "header",
+        "settings": {
+          "logo": "shopify://shop_images/Popcorn_Pens_Santa_Logo_1.png",
+          "logo_height": 48,
+          "menu": "main-menu"
+        }
+      },
+      "lp-cart-drawer": {
+        "type": "lp-cart-drawer",
+        "settings": {
+          "heading": "Your cart 🛒",
+          "ship_text": "🚚 Free shipping on your order",
+          "note": "🛡️ 90-day money-back guarantee · Secure checkout",
+          "min_total": 30,
+          "min_text": "Add a Popcorn Pens kit to check out.",
+          "checkout_label": "Checkout 🔒",
+          "empty_text": "Your cart is empty"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "tagline": "Puffy 3D art for little artists."
+        },
+        "blocks": {
+          "b_1": {
+            "type": "menu",
+            "settings": {
+              "heading": "Explore",
+              "menu": "main-menu"
+            }
+          },
+          "b_2": {
+            "type": "menu",
+            "settings": {
+              "heading": "Your order",
+              "menu": "footer"
+            }
+          }
+        },
+        "block_order": [
+          "b_1",
+          "b_2"
+        ]
+      }
+    }
+  },
+  "presets": {
+    "Default": {
+      "color_red": "#c8102e",
+      "color_red_dark": "#9d0d24",
+      "color_cream": "#fff8f1",
+      "color_green": "#136f4a"
+    }
+  }
+}
