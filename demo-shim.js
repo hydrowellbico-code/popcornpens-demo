@@ -36,7 +36,7 @@
     window.alert(text);
   }
   function paymentDisabled() {
-    notice("Démo portfolio : paiement désactivé.");
+    notice("Portfolio demo: checkout disabled.");
   }
 
   /* ---------- cart state ---------- */
