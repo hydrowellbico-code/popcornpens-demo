@@ -413,7 +413,7 @@
       });
     } else if (action === "/contact" || action.indexOf("/dns_opt_out") === 0 || action.indexOf("/account") === 0) {
       e.preventDefault();
-      notice("Démo portfolio : formulaire désactivé, aucune donnée n'est envoyée.");
+      notice("Portfolio demo: form disabled, no data is sent.");
     }
   }, true);
 })();
