@@ -1,0 +1,132 @@
+1:"$Sreact.fragment"
+:HL["/popcornpens-demo/cdn/shop/t/5/assets/store.css","style"]
+:HL["/popcornpens-demo/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css","style"]
+2:T2764,<a class="skip" href="#main">Skip to content</a>
+  <div id="shopify-section-announcement" class="shopify-section"><div class="bar"><div class="bar__sale" data-countdown="2026-12-15T23:59:59-05:00" hidden>
+    <span>Christmas sale ends in</span>
+    <span class="clock" data-clock></span>
+  </div><div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span></div></div></div>
+
+</div>
+  <div id="shopify-section-header" class="shopify-section"><header class="head">
+  <nav class="head__nav" aria-label="Main"><a href="/popcornpens-demo/">Home</a><a href="/popcornpens-demo/collections/all">Catalog</a><a href="/popcornpens-demo/pages/contact">Contact</a></nav>
+  <a class="logo" href="/popcornpens-demo/" aria-label="PopcornPens USA"><img src="/popcornpens-demo/cdn/shop/files/Popcorn_Pens_Santa_Logo_1_480x.png" alt="PopcornPens USA" srcset="/popcornpens-demo/cdn/shop/files/Popcorn_Pens_Santa_Logo_1_352x.png 352w, /popcornpens-demo/cdn/shop/files/Popcorn_Pens_Santa_Logo_1_480x.png 480w" width="480" height="320" loading="eager" style="max-height: 48px; width: auto;">
+</a>
+  <div class="head__right">
+    <a class="cartbtn" href="/popcornpens-demo/cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+</div>
+  <main id="main">
+    <div class="page">
+  <h1>Your Privacy Choices</h1>
+  <div class="rte"><link rel="stylesheet" type="text/css" href="/popcornpens-demo/ext/privacy-banner/data-sale-opt-out.css">
+<meta charset="utf-8"> <p>As described in our Privacy Policy, we collect personal information from your interactions with us and our website, including through cookies and similar technologies. We may also share this personal information with third parties, including advertising partners. We do this in order to show you ads on other websites that are more relevant to your interests and for other reasons outlined in our privacy policy.</p> <p>Sharing of personal information for targeted advertising based on your interaction on different websites may be considered &quot;sales&quot;, &quot;sharing&quot;, or &quot;targeted advertising&quot; under certain U.S. state privacy laws. Depending on where you live, you may have the right to opt out of these activities. If you would like to exercise this opt-out right, please follow the instructions below.</p> <p>If you visit our website with the Global Privacy Control opt-out preference signal enabled, depending on where you are, we will treat this as a request to opt-out of activity that may be considered a “sale” or “sharing” of personal information or other uses that may be considered targeted advertising for the device and browser you used to visit our website.</p>
+<div id="pc--optOutFormContainer" data-not-applicable='To opt out of the &quot;sale&quot; or &quot;sharing&quot; of your personal information collected using cookies and other device-based identifiers as described above, you must be browsing from one of the applicable US states referred to above.' data-description='If you would like to opt out of activity that may be considered a &quot;sale&quot; or &quot;share,&quot; or &quot;targeted advertising&quot;, please submit your email.' data-email-label='Email' data-success='Opted-out successfully' data-error='A problem occurred, try submitting your email again' data-form-description='By clicking “opt out“, the browser on this device will be opted out of sharing personal data. If you select the checkbox and enter an email, the related customer account will also be opted out.' data-form-email-label='Email' data-form-opt-out-account-label="Don&#39;t share data from my account (optional)" data-form-button-text='Opt out' data-form-opted-out='The browser on this device is opted out' data-form-success='You have successfully opted out' data-form-error='A problem occurred, please try again' >
+  <div id="pc--opt-out-form-container" style="display: none;">
+    <p id="optout" class="pc--opt-out-initial">By clicking “opt out“, the browser on this device will be opted out of sharing personal data. If you select the checkbox and enter an email, the related customer account will also be opted out.</p>
+    <form action="/popcornpens-demo/dns_opt_out" class="pc--opt-out-form" method="POST" id="pc--opt-out-form" accept-charset="UTF-8">
+      <input type="hidden" id="pc_return_to" name="return_to" value="">
+      <div class="pc--opt-out-form-container">
+        <input type="checkbox" name="opt_out_browser" id="pc--browser-opt-out-checkbox" style="visibility: hidden; position: absolute; left: -9999px;" checked="checked" disabled="true">
+      <div class="pc--show-email-field">
+        <label for="pc--show-email-field">
+          <input type="checkbox" id="pc--show-email-field">
+          Don't share data from my account (optional)
+        </label>
+      </div>
+        <div class="pc--opt-out-form-wrapper" id="pc--opt-out-form-field-email" style="display: none;">
+          <div class="pc--opt-out-form-field">
+            <label for="pc--opt-out-email_input">
+              Email
+            </label>
+            <input id="pc--opt-out-email_input" class="pc--border-color" type="email" name="opt_out_email" value="" autocorrect="off" autocapitalize="off" autocomplete="email">
+          </div>
+        </div>
+        <button type="submit" class="pc--opt-out-form-button pc--border-color" name="pc--commit" id="pc--opt-out-button">
+          Opt out
+        </button>
+        
+      </div>
+      <p class="pc--opt-out-form-message pc--opt-out-form-message--success" style="display: none;" id="pc--opt-out-success" tabindex="-1" autofocus="">
+        <svg aria-hidden="true" focusable="false" class="icon icon-success" viewBox="0 0 13 13">
+          <path d="M6.5 12.35C9.73087 12.35 12.35 9.73086 12.35 6.5C12.35 3.26913 9.73087 0.65 6.5 0.65C3.26913 0.65 0.65 3.26913 0.65 6.5C0.65 9.73086 3.26913 12.35 6.5 12.35Z" fill="#428445" stroke="white" stroke-width="0.7"></path>
+          <path d="M5.53271 8.66357L9.25213 4.68197" stroke="white"></path>
+          <path d="M4.10645 6.7688L6.13766 8.62553" stroke="white">
+          </path>
+        </svg>
+        <span>You have successfully opted out</span>
+      </p>
+      <p class="pc--opt-out-form-message pc--opt-out-form-message--success" style="display: none;" id="pc--opt-out-message" tabindex="-1">
+        <svg aria-hidden="true" focusable="false" class="icon icon-success" viewBox="0 0 13 13">
+          <path d="M6.5 12.35C9.73087 12.35 12.35 9.73086 12.35 6.5C12.35 3.26913 9.73087 0.65 6.5 0.65C3.26913 0.65 0.65 3.26913 0.65 6.5C0.65 9.73086 3.26913 12.35 6.5 12.35Z" fill="#428445" stroke="white" stroke-width="0.7"></path>
+          <path d="M5.53271 8.66357L9.25213 4.68197" stroke="white"></path>
+          <path d="M4.10645 6.7688L6.13766 8.62553" stroke="white">
+          </path>
+        </svg>
+        <span>The browser on this device is opted out</span>
+      </p>
+      <small class="pc--opt-out-form-message form__message" style="display: none;" id="pc--opt-out-error" autofocus="">
+        <svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13">
+          <circle cx="6.5" cy="6.50049" r="5.5" stroke="white" stroke-width="2"></circle>
+          <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"></circle>
+          <path d="M5.87413 3.52832L5.97439 7.57216H7.02713L7.12739 3.52832H5.87413ZM6.50076 9.66091C6.88091 9.66091 7.18169 9.37267 7.18169 9.00504C7.18169 8.63742 6.88091 8.34917 6.50076 8.34917C6.12061 8.34917 5.81982 8.63742 5.81982 9.00504C5.81982 9.37267 6.12061 9.66091 6.50076 9.66091Z" fill="white"></path>
+          <path d="M5.87413 3.17832H5.51535L5.52424 3.537L5.6245 7.58083L5.63296 7.92216H5.97439H7.02713H7.36856L7.37702 7.58083L7.47728 3.537L7.48617 3.17832H7.12739H5.87413ZM6.50076 10.0109C7.06121 10.0109 7.5317 9.57872 7.5317 9.00504C7.5317 8.43137 7.06121 7.99918 6.50076 7.99918C5.94031 7.99918 5.46982 8.43137 5.46982 9.00504C5.46982 9.57872 5.94031 10.0109 6.50076 10.0109Z" fill="white" stroke="#EB001B" stroke-width="0.7"></path>
+        </svg>
+        A problem occurred, please try again
+      </small>
+    </form>
+  </div>
+  <p id="pc--opt-out-not-applicable" style="display: block;">
+    <strong>To opt out of the "sale" or "sharing" of your personal information collected using cookies and other device-based identifiers as described above, you must be browsing from one of the applicable US states referred to above.</strong>
+  </p>
+  </div>
+ </div>
+</div>
+
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="foot">
+  <div class="foot__brand">
+    <a class="logo logo--foot" href="/popcornpens-demo/">PopcornPens USA
+</a>
+    <p>Puffy 3D art for little artists.</p>
+  </div>
+  <div class="foot__col">
+    <h3>Explore</h3><a href="/popcornpens-demo/">Home</a><a href="/popcornpens-demo/collections/all">Catalog</a><a href="/popcornpens-demo/pages/contact">Contact</a></div>
+  <div class="foot__col">
+    <h3>Your order</h3><a href="/popcornpens-demo/search">Search</a></div>
+  <div class="foot__legal">
+    <span>&copy; 2026 PopcornPens USA. All rights reserved.</span>
+    <span class="foot__links"><a href="/popcornpens-demo/policies/privacy-policy">Privacy policy</a></span>
+  </div>
+</footer>
+
+</div>
+  <script>window.STORE_MONEY = { currency: "USD", locale: "en" };</script>
+  <script src="/popcornpens-demo/cdn/shop/t/5/assets/store.js" defer></script>5:X
+a:X
+a:C
+0:{"buildId":"pg7aiyQkSZiBBFLPlPVRO","data":[{"rsc":["$","$1","c",{"children":[[[["$","link","/cdn/shop/t/5/assets/store.css",{"rel":"stylesheet","href":"/popcornpens-demo/cdn/shop/t/5/assets/store.css","precedence":"theme"}],["$","link","/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css",{"rel":"stylesheet","href":"/popcornpens-demo/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css","precedence":"theme"}]],["$","style",null,{"href":"page-styles-/pages/data-sharing-opt-out","precedence":"theme","children":"\n    :root{\n      --red: #c8102e;\n      --red-d: #9d0d24;\n      --cream: #fff8f1;\n      --green: #136f4a;\n    }\n  \n\n        #shopify-buyer-consent {\n  margin-top: 1em;\n  display: inline-block;\n  width: 100%;\n}\n\n#shopify-buyer-consent.hidden {\n  display: none;\n}\n\n#shopify-subscription-policy-button {\n  background: none;\n  border: none;\n  padding: 0;\n  text-decoration: underline;\n  font-size: inherit;\n  cursor: pointer;\n}\n\n#shopify-subscription-policy-button::before {\n  box-shadow: none;\n}\n\n      "}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.body.className=\"template-page\";document.body.setAttribute(\"id\",\"top\");"}}],["$","div",null,{"className":"pp-page","style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$2"}}]],null,"$L3"]}],"isPartial":"$@4","staleTime":"$5","varyParams":null},{"rsc":"$L6","isPartial":"$@7","staleTime":"$5","varyParams":null},{"rsc":"$L8","isPartial":"$@9","staleTime":"$5","varyParams":"$a"},{"rsc":"$Lb","isPartial":"$@c","staleTime":"$5","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$5","varyParams":"$a"}],"isUpgradeableISRFallback":false,"a":"$@f","rootVaryParams":null,"needsRuntimeRequest":"$@10"}
+11:I[97367,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+12:"$Sreact.suspense"
+14:I[97367,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+15:I[97367,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+16:I[39756,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"default"]
+17:I[37457,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]
+6:["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L15",null,{"children":["$","$12",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Your Privacy Choices | PopcornPens USA"}],["$","meta","1",{"name":"description","content":"As described in our Privacy Policy, we collect personal information from your interactions with us and our website, including through cookies and similar technologies. We may also share this personal information with third parties, including advertising partners. We do this in order to show you ads on other websites th"}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}]]}]}]}],null]}]
+8:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}]}]]}]
+b:["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"color-scheme","content":"light"}],["$","script",null,{"src":"/popcornpens-demo/demo-shim.js"}]]}],["$","body",null,{"suppressHydrationWarning":true,"children":[["$","div",null,{"role":"note","translate":"no","style":{"position":"relative","zIndex":50,"display":"flex","flexWrap":"wrap","justifyContent":"center","alignItems":"center","gap":"0.35rem 1rem","padding":"6px 12px","background":"#111","color":"#f5f0e8","font":"500 12px/1.4 system-ui, -apple-system, Segoe UI, sans-serif","textAlign":"center","letterSpacing":0,"textTransform":"none"},"children":[["$","span",null,{"children":"Reproduction réalisée pour mon portfolio — ce n'est pas le site officiel de la marque. Aucun achat possible."}],["$","a",null,{"href":"https://github.com/hydrowellbico-code/popcornpens-demo","target":"_blank","rel":"noopener","style":{"color":"inherit","textDecoration":"underline"},"children":"Voir le code"}],["$","a",null,{"href":"https://hydrowellbico-code.github.io/","style":{"color":"inherit","textDecoration":"underline"},"children":"← Portfolio"}]]}],["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]]}]]}]
+d:["$","$1","c",{"children":[null,["$","$L16",null,{"parallelRouterKey":"children","template":["$","$L17",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$b:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$b:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$b:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$b:props:children:1:props:children:1:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]]}]]}]
+13:null
+10:true
+5:300
+5:C
+f:0
+7:"$undefined"
+9:"$undefined"
+c:"$undefined"
+e:"$undefined"
+4:"$undefined"

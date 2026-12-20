@@ -1,0 +1,61 @@
+1:"$Sreact.fragment"
+2:I[39756,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"default"]
+3:I[37457,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"default"]
+5:I[97367,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"OutletBoundary"]
+6:"$Sreact.suspense"
+9:I[97367,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"ViewportBoundary"]
+b:I[97367,["/popcornpens-demo/_next/static/chunks/3fntmmi971322.js"],"MetadataBoundary"]
+d:I[68027,[],"default",1]
+8:X
+0:{"P":null,"c":["","page-not-found",""],"q":"","i":false,"f":[[["",{"children":["(store)",{"children":[["slug","page-not-found","oc",["demo-data.json","demo-shim.js"]],{"children":["__PAGE__",{},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4624]},"$undefined","$undefined",4624],[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":[null,["$","html",null,{"lang":"en","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"name":"color-scheme","content":"light"}],["$","script",null,{"src":"/popcornpens-demo/demo-shim.js"}]]}],["$","body",null,{"suppressHydrationWarning":true,"children":[["$","div",null,{"role":"note","translate":"no","style":{"position":"relative","zIndex":50,"display":"flex","flexWrap":"wrap","justifyContent":"center","alignItems":"center","gap":"0.35rem 1rem","padding":"6px 12px","background":"#111","color":"#f5f0e8","font":"500 12px/1.4 system-ui, -apple-system, Segoe UI, sans-serif","textAlign":"center","letterSpacing":0,"textTransform":"none"},"children":[["$","span",null,{"children":"Reproduction réalisée pour mon portfolio — ce n'est pas le site officiel de la marque. Aucun achat possible."}],["$","a",null,{"href":"https://github.com/hydrowellbico-code/popcornpens-demo","target":"_blank","rel":"noopener","style":{"color":"inherit","textDecoration":"underline"},"children":"Voir le code"}],["$","a",null,{"href":"https://hydrowellbico-code.github.io/","style":{"color":"inherit","textDecoration":"underline"},"children":"← Portfolio"}]]}],["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$0:f:0:1:0:props:children:1:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$0:f:0:1:0:props:children:1:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$0:f:0:1:0:props:children:1:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$0:f:0:1:0:props:children:1:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]]}]]}],{"children":[["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L3",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],{"children":[["$","$1","c",{"children":["$L4",null,["$","$L5",null,{"children":["$","$6",null,{"name":"Next.MetadataOutlet","children":"$@7"}]}]]}],{},null,false,null]},null,false,"$8"]},null,false,null]},null,false,"$8"],["$","$1","h",{"children":[null,["$","$L9",null,{"children":"$La"}],["$","div",null,{"hidden":true,"children":["$","$Lb",null,{"children":["$","$6",null,{"name":"Next.Metadata","children":"$Lc"}]}]}],null]}],false]],"m":"$undefined","G":["$d",[]],"S":true,"h":null,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"pg7aiyQkSZiBBFLPlPVRO"}
+:HL["/popcornpens-demo/cdn/shop/t/5/assets/store.css","style"]
+:HL["/popcornpens-demo/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css","style"]
+8:C
+e:Tc2c,<a class="skip" href="#main">Skip to content</a>
+  <div id="shopify-section-announcement" class="shopify-section"><div class="bar"><div class="bar__sale" data-countdown="2026-12-15T23:59:59-05:00" hidden>
+    <span>Christmas sale ends in</span>
+    <span class="clock" data-clock></span>
+  </div><div class="ticker" aria-hidden="true"><div class="ticker__track"><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span><span>Christmas sale on now</span><span>The gift that puffs</span><span>Tracked delivery</span><span>Secure checkout</span></div></div></div>
+
+</div>
+  <div id="shopify-section-header" class="shopify-section"><header class="head">
+  <nav class="head__nav" aria-label="Main"><a href="/popcornpens-demo/">Home</a><a href="/popcornpens-demo/collections/all">Catalog</a><a href="/popcornpens-demo/pages/contact">Contact</a></nav>
+  <a class="logo" href="/popcornpens-demo/" aria-label="PopcornPens USA"><img src="/popcornpens-demo/cdn/shop/files/Popcorn_Pens_Santa_Logo_1_480x.png" alt="PopcornPens USA" srcset="/popcornpens-demo/cdn/shop/files/Popcorn_Pens_Santa_Logo_1_352x.png 352w, /popcornpens-demo/cdn/shop/files/Popcorn_Pens_Santa_Logo_1_480x.png 480w" width="480" height="320" loading="eager" style="max-height: 48px; width: auto;">
+</a>
+  <div class="head__right">
+    <a class="cartbtn" href="/popcornpens-demo/cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z M9 8a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+</div>
+  <main id="main">
+    <div class="page" style="text-align:center">
+  <h1>Page not found</h1>
+  <p>That page has gone missing.</p>
+  <p style="margin-top:1rem"><a class="cta" style="max-width:260px;margin:0 auto" href="/popcornpens-demo/">Back to the shop</a></p>
+</div>
+
+  </main>
+  <div id="shopify-section-footer" class="shopify-section"><footer class="foot">
+  <div class="foot__brand">
+    <a class="logo logo--foot" href="/popcornpens-demo/">PopcornPens USA
+</a>
+    <p>Puffy 3D art for little artists.</p>
+  </div>
+  <div class="foot__col">
+    <h3>Explore</h3><a href="/popcornpens-demo/">Home</a><a href="/popcornpens-demo/collections/all">Catalog</a><a href="/popcornpens-demo/pages/contact">Contact</a></div>
+  <div class="foot__col">
+    <h3>Your order</h3><a href="/popcornpens-demo/search">Search</a></div>
+  <div class="foot__legal">
+    <span>&copy; 2026 PopcornPens USA. All rights reserved.</span>
+    <span class="foot__links"><a href="/popcornpens-demo/policies/privacy-policy">Privacy policy</a></span>
+  </div>
+</footer>
+
+</div>
+  <script>window.STORE_MONEY = { currency: "USD", locale: "en" };</script>
+  <script src="/popcornpens-demo/cdn/shop/t/5/assets/store.js" defer></script>4:[[["$","link","/cdn/shop/t/5/assets/store.css",{"rel":"stylesheet","href":"/popcornpens-demo/cdn/shop/t/5/assets/store.css","precedence":"theme"}],["$","link","/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css",{"rel":"stylesheet","href":"/popcornpens-demo/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css","precedence":"theme"}]],["$","style",null,{"href":"page-styles-/page-not-found","precedence":"theme","children":"\n    :root{\n      --red: #c8102e;\n      --red-d: #9d0d24;\n      --cream: #fff8f1;\n      --green: #136f4a;\n    }\n  \n\n        #shopify-buyer-consent {\n  margin-top: 1em;\n  display: inline-block;\n  width: 100%;\n}\n\n#shopify-buyer-consent.hidden {\n  display: none;\n}\n\n#shopify-subscription-policy-button {\n  background: none;\n  border: none;\n  padding: 0;\n  text-decoration: underline;\n  font-size: inherit;\n  cursor: pointer;\n}\n\n#shopify-subscription-policy-button::before {\n  box-shadow: none;\n}\n\n      "}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"document.body.className=\"template-404\";document.body.setAttribute(\"id\",\"top\");"}}],["$","div",null,{"className":"pp-page","style":{"display":"contents"},"suppressHydrationWarning":true,"dangerouslySetInnerHTML":{"__html":"$e"}}]]
+a:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+7:null
+c:[["$","title","0",{"children":"404 Not Found | PopcornPens USA"}],["$","meta","1",{"name":"robots","content":"noindex, nofollow"}]]

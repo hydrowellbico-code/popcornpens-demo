@@ -1,0 +1,3 @@
+:HL["/popcornpens-demo/cdn/shop/t/5/assets/store.css","style"]
+:HL["/popcornpens-demo/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(store)","param":null,"prefetchHints":4208,"slots":{"children":{"name":"slug","param":{"type":"oc","key":"collections/frontpage","siblings":["demo-data.json","demo-shim.js"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}},"staleTime":300,"buildId":"pg7aiyQkSZiBBFLPlPVRO"}
