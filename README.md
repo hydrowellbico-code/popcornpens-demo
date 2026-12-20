@@ -1,46 +1,46 @@
-# PopcornPens — reproduction de boutique Shopify (Next.js + thème Liquid)
+# PopcornPens — Shopify store rebuild (Next.js + Liquid theme)
 
-**Démo en ligne : https://hydrowellbico-code.github.io/popcornpens-demo/**
+**Live demo: https://hydrowellbico-code.github.io/popcornpens-demo/**
 
-![Page d'accueil](docs/home.jpg)
+![Home page](docs/home.jpg)
 
-Reproduction d'une boutique Shopify mono-produit (stylos 3D « puffy » pour enfants, édition Noël), réalisée pour mon portfolio, en deux versions :
+A rebuild of a single-product Shopify store (3D "puffy" pens for kids, Christmas edition), made for my portfolio, in two versions:
 
-1. **Thème Shopify Online Store 2.0** (dossier `shopify-theme/`, archive `POPCORNPENS-1.0.0.zip`) — thème Liquid complet avec une **landing page produit** (layout dédié) et les templates boutique classiques.
-2. **Front-end Next.js** (dossier `src/`) — le rendu HTML du thème servi page par page avec les scripts d'origine du thème (`store.js`, `landing.js`), exporté en site statique (la démo ci-dessus).
+1. **Shopify Online Store 2.0 theme** (`shopify-theme/` folder, `POPCORNPENS-1.0.0.zip` archive) — a complete Liquid theme with a **product landing page** (dedicated layout) and the standard store templates.
+2. **Next.js front end** (`src/` folder) — the theme's HTML output served page by page with the theme's original scripts (`store.js`, `landing.js`), exported as a static site (the demo above).
 
-Les **notifications e-mail** Shopify en Liquid sont dans `shopify-notifications/`.
+The Shopify **email notifications** in Liquid are in `shopify-notifications/`.
 
-## Ce qui a été réalisé
+## What was built
 
-**Thème Shopify Liquid (OS 2.0)**
-- Layout `landing.liquid` + 10 sections `lp-*` pour l'accueil et la fiche produit : barre défilante, header, **galerie slider + bloc d'achat** (choix de lots 1/2/3 kits, produits additionnels cochables, onglets d'infos, badges de confiance), étapes, blocs image + texte, tableau comparatif, garantie, FAQ, footer avec pop-ups de politiques, barre collante et **panier tiroir AJAX** (minimum de commande configurable).
-- Layout `theme.liquid` et sections boutique : `header`, `announcement` (compte à rebours de soldes), `main-product`, `deal`, `details`, `features`, `reviews`, `story`, `compare`, `faq`, `newsletter`, `main-collection`, `main-cart`, `main-search`, `main-blog`, `main-article`, `main-page`, `main-404`…
-- Snippets `product-card`, `section-image`, `icon` ; 11 templates JSON (dont `product.json` sur la landing et `product.classic.json` pour l'ancienne mise en page).
-- JavaScript vanilla sans build : panier via l'API AJAX Shopify (`/cart/add.js`, `/cart/change.js`), mise à jour du prix selon le lot et les options, slider de galerie, barre d'achat collante.
-- Outils Python de vérification du thème (`shopify-theme/tools/`).
+**Shopify Liquid theme (OS 2.0)**
+- `landing.liquid` layout + 10 `lp-*` sections for the home page and product page: scrolling bar, header, **slider gallery + buy box** (1/2/3-kit bundle choice, tick-box add-on products, info tabs, trust badges), steps, image + text blocks, comparison table, guarantee, FAQ, footer with policy popups, sticky bar and **AJAX cart drawer** (configurable minimum order).
+- `theme.liquid` layout and store sections: `header`, `announcement` (sale countdown), `main-product`, `deal`, `details`, `features`, `reviews`, `story`, `compare`, `faq`, `newsletter`, `main-collection`, `main-cart`, `main-search`, `main-blog`, `main-article`, `main-page`, `main-404`…
+- Snippets `product-card`, `section-image`, `icon`; 11 JSON templates (including `product.json` on the landing page and `product.classic.json` for the previous layout).
+- Build-free vanilla JavaScript: cart through the Shopify AJAX API (`/cart/add.js`, `/cart/change.js`), price updates based on bundle and options, gallery slider, sticky buy bar.
+- Python theme verification tools (`shopify-theme/tools/`).
 
-**Site Next.js (démo statique)**
-- Chaque page est le HTML rendu par le thème, avec ses propres CSS/JS ; les URL d'images Shopify redimensionnées (`_160x160_crop_center`…) sont résolues vers les fichiers locaux au build.
-- Les appels du thème à l'API panier Shopify sont émulés dans le navigateur (`src/demo/shim.js`, panier en `localStorage`) : ajout au panier, panier tiroir, page panier, compteur du header et page de recherche fonctionnent sans serveur.
+**Next.js site (static demo)**
+- Each page is the HTML rendered by the theme, with its own CSS/JS; resized Shopify image URLs (`_160x160_crop_center`…) are resolved to local files at build time.
+- The theme's calls to the Shopify cart API are emulated in the browser (`src/demo/shim.js`, cart in `localStorage`): add to cart, cart drawer, cart page, header counter and search page work without a server.
 
 ## Stack
 
-Shopify Liquid · Online Store 2.0 (sections, blocs, templates JSON, API AJAX panier) · JavaScript vanilla · Next.js 16 (App Router, export statique) · React 19 · TypeScript
+Shopify Liquid · Online Store 2.0 (sections, blocks, JSON templates, AJAX cart API) · Vanilla JavaScript · Next.js 16 (App Router, static export) · React 19 · TypeScript
 
-## Lancer en local
+## Run locally
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Les médias (`public/cdn/`) ne sont pas versionnés sur `main` pour alléger le dépôt : ils sont publiés avec le site sur la branche `gh-pages`.
+Media files (`public/cdn/`) are not versioned on `main` to keep the repository light: they are published with the site on the `gh-pages` branch.
 
-## Notes sur la démo
+## Demo notes
 
-- Paiement désactivé : aucun achat n'est possible, aucun formulaire n'envoie de données.
+- Checkout disabled: no purchase is possible and no form sends any data.
 
 ---
 
-> Reproduction réalisée à des fins de portfolio ; ce n'est pas le site officiel de la marque. La marque, les textes et les images appartiennent à leurs propriétaires respectifs.
+> Rebuilt for portfolio purposes only; the brand and its content belong to their respective owners.
