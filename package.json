@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3310",
-    "build": "next build && sh scripts/flatten-rsc.sh out && cp out/404/index.html out/404.html",
+    "build": "next build && sh scripts/flatten-rsc.sh out && cp out/page-not-found/index.html out/404.html",
     "start": "next start -p 3310",
     "lint": "eslint"
   },

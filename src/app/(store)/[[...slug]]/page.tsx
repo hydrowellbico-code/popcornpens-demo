@@ -9,8 +9,10 @@ export const dynamicParams = false;
 /** One static page per captured storefront page ("products__popcorn-pens" -> /products/popcorn-pens/). */
 export function generateStaticParams() {
   return Object.keys(pages)
-    .filter((key) => !isTemplateKey(key))
-    .map((key) => ({ slug: key === "index" ? [] : key.split("__") }));
+    .filter((key) => !isTemplateKey(key) && key !== "404")
+    .map((key) => ({ slug: key === "index" ? [] : key.split("__") }))
+    // Next.js reserves /404: the captured theme 404 is exported here and copied to out/404.html after the build.
+    .concat({ slug: ["page-not-found"] });
 }
 
 const pathOf = (slug?: string[]) => `/${(slug ?? []).join("/")}`;
